@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import MotoCluster from "./MotoCluster";
 import Dock from "./Dock";
 import { Browser, Gallery, useCycle, useInView, reduced } from "./Showcase";
@@ -30,15 +30,16 @@ const Eyebrow = ({ n, children }) => (
 
 const Hero = () => (
   <section className="hero hero--me" id="hero" data-enter aria-labelledby="hero-h">
+    <div className="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
     <div className="wrap">
-      <div className="me">
+      <div className="me reveal">
         <div className="me__text">
           <a className="pill" href="#contact">
             <span className="pill__dot" aria-hidden="true"></span>
             <span>Open to senior PM roles</span>
             <span className="muted">Remote, any time zone</span>
           </a>
-          <h1 id="hero-h">I’m Abhishek Shukla, an AI product leader</h1>
+          <h1 id="hero-h" className="words">{"I’m Abhishek Shukla, an AI product leader".split(" ").map((w, k) => <Fragment key={k}><span style={{ "--k": k }}><span>{w}</span></span>{" "}</Fragment>)}</h1>
           <p className="hero__lead">
             AI product manager with 5.5+ years in product and delivery. I’m good at finding the problem worth
             solving and getting AI features accurate enough that people trust them and use them. I’ve led a 25
@@ -102,7 +103,7 @@ const JOBS = [
 const Experience = () => (
   <section className="section" id="experience" aria-labelledby="exp-h">
     <div className="wrap">
-      <div className="grid prod__head">
+      <div className="grid prod__head reveal">
         <div className="span-6">
           <h2 id="exp-h">Experience. <span className="muted">5.5 years across product and delivery.</span></h2>
         </div>
@@ -131,7 +132,7 @@ const Experience = () => (
             </div>
             <p className="job__role">{job.role}</p>
             <ul className="job__points">
-              {job.points.map((p) => <li key={p}>{p}</li>)}
+              {job.points.map((p, n) => <li key={p} style={{ "--n": n }}>{p}</li>)}
             </ul>
           </article>
         ))}
@@ -171,7 +172,7 @@ const Companion = () => {
 };
 
 const ProdHead = ({ id, n, group, title, children }) => (
-  <div className="grid prod__head">
+  <div className="grid prod__head reveal">
     <div className="span-6">
       <Eyebrow n={n}>{group}</Eyebrow>
       <h2 id={`${id}-h`}>{title}</h2>
@@ -345,7 +346,7 @@ const Ennoa = () => (
   <section className="section prod" id="ennoa" aria-labelledby="ennoa-h">
     <div className="wrap">
       <div className="grid prod__split">
-        <div className="span-4 prod__side">
+        <div className="span-4 prod__side reveal">
           <Eyebrow n="06">Product I led</Eyebrow>
           <h2 id="ennoa-h">Took Ennoa AI’s accuracy from 60-65% to 93%</h2>
           <p className="t-lead">
@@ -395,7 +396,7 @@ const SKILLS = [
 const Skills = () => (
   <section className="section" id="skills" aria-labelledby="skills-h">
     <div className="wrap">
-      <div className="grid prod__head">
+      <div className="grid prod__head reveal">
         <div className="span-6">
           <h2 id="skills-h">Skills and tools</h2>
         </div>
@@ -416,7 +417,7 @@ const Skills = () => (
             </div>
             <p className="skill__note">{g.note}</p>
             <ul className="skill__tags">
-              {g.items.map((t) => <li key={t}>{t}</li>)}
+              {g.items.map((t, n) => <li key={t} style={{ "--n": n }}>{t}</li>)}
             </ul>
           </article>
         ))}
@@ -455,12 +456,26 @@ const Footer = () => (
 const useReveal = () => {
   useEffect(() => {
     if (reduced()) return;
+    // Every pass plays it again: a block comes in when a slice of it reaches the screen and resets once it
+    // has left the screen completely, so scrolling back up or down plays the entrance again. The page's
+    // scroll direction decides whether things rise from below or drop from above.
+    const root = document.documentElement;
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) > 2) root.dataset.dir = y > lastY ? "down" : "up";
+      lastY = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }),
-      { threshold: 0.12 }
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting && e.intersectionRatio > 0.08) e.target.classList.add("is-in");
+        else if (!e.isIntersecting) e.target.classList.remove("is-in");
+      }),
+      { threshold: [0, 0.08, 0.2] }
     );
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); };
   }, []);
 };
 

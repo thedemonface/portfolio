@@ -33,6 +33,9 @@ const OWNER = {
 export default function Dock({ email, action }) {
   const [active, setActive] = useState("home");
   const [lifted, setLifted] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const bar = useRef(null);
+  const hold = useRef(0);
   const list = useRef(null);
   const [pill, setPill] = useState(null);
 
@@ -48,10 +51,25 @@ export default function Dock({ email, action }) {
       { threshold: [0, 0.15, 0.3, 0.5, 0.7, 0.9], rootMargin: "-30% 0px -40% 0px" }
     );
     document.querySelectorAll("main > section[id], footer#contact").forEach((s) => io.observe(s));
-    const onScroll = () => setLifted(window.scrollY > 24);
-    onScroll();
+    // once a frame at most: the reading line, the lifted shadow, and hide on the way down, back on the way up
+    let last = window.scrollY, raf = 0;
+    const tick = () => {
+      raf = 0;
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (bar.current) bar.current.style.setProperty("--progress", max > 0 ? Math.min(1, y / max).toFixed(4) : "0");
+      setLifted(y > 24);
+      if (y < 120) { setHidden(false); last = y; return; }
+      const dy = y - last;
+      if (Math.abs(dy) < 8) return;
+      last = y;
+      if (performance.now() < hold.current) return;
+      setHidden(dy > 0);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    tick();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); };
+    return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
   }, []);
 
   const place = () => {
@@ -73,9 +91,13 @@ export default function Dock({ email, action }) {
   }, []);
 
   return (
-    <header className={`dock${lifted ? " is-lifted" : ""}`}>
+    <header
+      className={`dock${lifted ? " is-lifted" : ""}${hidden ? " is-hidden" : ""}`}
+      onFocus={() => setHidden(false)}
+      onClick={() => { hold.current = performance.now() + 1600; setHidden(false); }}
+    >
       <a className="skip-link" href="#hero">Skip to content</a>
-      <div className="dock__bar">
+      <div className="dock__bar" ref={bar}>
         <a className="dock__brand" href="#top" aria-label="Abhishek Shukla, back to the top">
           <span className="dock__avatar"><img src="/images/abhishek-w400.jpg" width="400" height="400" alt="" /></span>
           <span className="dock__name">Abhishek</span>
