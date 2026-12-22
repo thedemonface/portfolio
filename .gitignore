@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# design-kit checks: browser profiles and screenshots (the deal history stays tracked)
+.taste-skill/chrome-*/
+.taste-skill/shots/
+.taste-skill/tiles/
+.taste-skill/

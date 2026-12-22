@@ -1,13 +1,62 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="soft" data-buttons="arrow" data-ground="sky">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <title>Abhishek Shukla: AI product leader</title>
+    <meta name="description" content="I build and lead AI products. I built Moto OS, Molo and Yatrik end to end, and led KickSnap, RainyDay and Ennoa AI. Open to senior product roles." />
+    <meta property="og:title" content="Abhishek Shukla: AI product leader" />
+    <meta property="og:description" content="Built Moto OS, Molo and Yatrik end to end. Led KickSnap, RainyDay and Ennoa AI." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://abhishek-shukla-portfolio.netlify.app/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://abhishek-shukla-portfolio.netlify.app/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Abhishek Shukla — Technical Product Manager | Project Manager</title>
+    <meta name="theme-color" content="#c3d7e5" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/system.css" />
+    <link rel="stylesheet" href="/assets/ui/cards.css" />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css" />
+    <link rel="stylesheet" href="/assets/layout/layout.css" />
+    <link rel="stylesheet" href="/assets/icons/icon.css" />
+    <link rel="stylesheet" href="/assets/ui/base.css" />
+    <link rel="stylesheet" href="/assets/diagrams/diagram.css" />
+    <!-- dealt tokens: start.mjs css --page software --palette swap-pastels --type onest --radius soft (kept as printed) -->
+    <style>
+      :root {
+        --p-bg: #c3d7e5; --p-surface: #d0e0eb; --p-ink: #141414; --p-muted: #4a5068;
+        --p-accent: #0f5257; --p-accent-ink: #ffffff; --p-action: #0f5257; --p-action-ink: #ffffff;
+        --p-inv-bg: #141414; --p-inv-surface: #1e1f20; --p-inv-ink: #c3d7e5; --p-inv-muted: #808b94;
+        --p-inv-accent: #c3d7e5; --p-inv-accent-ink: #141414; --p-inv-action: #c3d7e5; --p-inv-action-ink: #141414;
+        --font-display: "Onest", system-ui, sans-serif;
+        --font-text: "Onest", system-ui, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+        --display-weight: 400;
+        --display-tracking: -0.035em;
+        --display-tracking-xl: -0.04em;
+      }
+    </style>
+    <link rel="stylesheet" href="/page.css" />
+    <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+    <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
   </head>
   <body>
+    <!-- type: software (a product leader's portfolio; his products' own screens are the material)
+         deal: hero centred, nav: a floating dock (the client asked for an app-style dock in place of nav-mega), close close-type, footer footer-columns, rhythm space, buttons arrow, mark ring,
+               palette swap-pastels, type onest, lit ground sky, section grounds none, effect none (the hero window holds a shelf of the products' own screens)
+         moments: none (the client removed the statement section); motion comes from the dock, the galleries and the live cluster -->
     <div id="root"></div>
+    <!-- React renders synchronously (flushSync in main.jsx), so the kit's modules below find the finished page. -->
     <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/assets/system.js"></script>
+    <script type="module" src="/assets/motion/motion.js"></script>
+    <script type="module" src="/assets/layout/layout.js"></script>
+    <script type="module" src="/assets/diagrams/mount.js"></script>
   </body>
 </html>
